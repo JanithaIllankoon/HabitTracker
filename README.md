@@ -1,7 +1,7 @@
 # HabitTracker
 
 > ### Development Note
-> *The core C++ backend and frontend architecture were developed locally. The codebase was migrated to this public GitHub repository on March 27, 2026, for version control and academic review.*
+> *The core C++ backend and frontend architecture were developed locally. The codebase was migrated to this public GitHub repository on March 29, 2026, for version control and academic review.*
 
 ### Algorithmic State Management & Business Logic
 Beyond basic CRUD operations, the C++ backend acts as a dynamic state machine, processing complex business logic to drive a gamified progression system:
