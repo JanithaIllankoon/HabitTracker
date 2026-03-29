@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HabitTracker Guide</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .guide-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .guide-section {
+            background: var(--panel-bg);
+            border: 1px solid var(--panel-border);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            animation: fadeInUp 0.6s ease-out;
+        }
+        .guide-section h2 {
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .guide-section h3 {
+            font-size: 1.15rem;
+            color: var(--text-main);
+            margin: 1.2rem 0 0.5rem 0;
+        }
+        .guide-section p, .guide-section li {
+            color: var(--text-muted);
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+        .guide-section ul, .guide-section ol {
+            padding-left: 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+        .guide-section li {
+            margin-bottom: 0.4rem;
+        }
+        .stat-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+        }
+        .stat-table th, .stat-table td {
+            padding: 10px 14px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            font-size: 0.9rem;
+        }
+        .stat-table th {
+            color: var(--text-main);
+            font-weight: 600;
+            background: rgba(255,255,255,0.03);
+        }
+        .stat-table td {
+            color: var(--text-muted);
+        }
+        .badge-inline {
+            display: inline-block;
+            padding: 2px 10px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        .tip-box {
+            background: rgba(83, 33, 150, 0.15);
+            border-left: 4px solid var(--primary);
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin: 1rem 0;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        .warning-box {
+            background: rgba(239, 68, 68, 0.1);
+            border-left: 4px solid var(--danger);
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin: 1rem 0;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        .category-card {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 10px;
+            margin: 4px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        .toc {
+            background: rgba(255,255,255,0.03);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .toc a {
+            color: var(--primary);
+            text-decoration: none;
+            display: block;
+            padding: 4px 0;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+        .toc a:hover {
+            color: var(--success);
+        }
+        .flow-step {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            margin-bottom: 1rem;
+        }
+        .flow-number {
+            background: var(--primary);
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.85rem;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        .flow-text {
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+        .flow-text strong {
+            color: var(--text-main);
+        }
+    </style>
+</head>
+<body>
+    <div class="glass-nav">
+        <h2>HabitTracker <span style="font-size: 0.4em; opacity: 0.8; color: var(--text-muted); font-weight: 400;">by Janitha Illankoon</span></h2>
+        <div class="nav-links">
+            <a href="index.html">Dashboard</a>
+            <a href="routine.html">Routine Engine</a>
+            <a href="history.html">History</a>
+            <a href="logs.html">Logs</a>
+            <a href="guide.html" class="active">Guide</a>
+        </div>
+    </div>
+
+    <main class="container" style="max-width: 95%;">
+        <header class="header">
+            <div>
+                <h1>📖 HabitTracker Guide</h1>
+                <p>Everything you need to know to master your habits and slay the boss.</p>
+            </div>
+        </header>
+
+        <div class="guide-container">
+
+            <!-- TABLE OF CONTENTS -->
+            <div class="toc guide-section" style="animation-delay: 0s;">
+                <h2>📋 Table of Contents</h2>
+                <a href="#overview">1. What is HabitTracker?</a>
+                <a href="#dashboard">2. The Dashboard</a>
+                <a href="#habits-types">3. Timed Habits vs General Goals</a>
+                <a href="#task-statuses">4. Task Statuses</a>
+                <a href="#routine-engine">5. The Routine Engine</a>
+                <a href="#rpg-system">6. The RPG Combat System</a>
+                <a href="#categories">7. Habit Categories (STR / INT / WIS)</a>
+                <a href="#boss">8. The Boss</a>
+                <a href="#damage-healing">9. Damage, Healing & Shields</a>
+                <a href="#general-goals-buffs">10. General Goals → Buffs</a>
+                <a href="#day-reckoning">11. Day-Change Reckoning</a>
+                <a href="#death-resurrection">12. Death & Resurrection</a>
+                <a href="#history">13. History & Charts</a>
+                <a href="#logs">14. Daily Logs</a>
+                <a href="#logical-day">15. The Logical Day (4 AM Rule)</a>
+                <a href="#tips">16. Pro Tips</a>
+            </div>
+
+            <!-- 1. OVERVIEW -->
+            <div id="overview" class="guide-section" style="animation-delay: 0.1s;">
+                <h2>🎯 1. What is HabitTracker?</h2>
+                <p>HabitTracker is a <strong>gamified habit management system</strong> that turns your daily routine into an RPG adventure. Every habit you complete deals damage to a daily boss. Every habit you fail costs you HP. Stay alive, build streaks, and level up by keeping consistent.</p>
+                <div class="tip-box">
+                    💡 <strong>Core Loop:</strong> Create habits → Complete them to damage the boss → Survive the day → Earn streaks and hearts → Repeat.
+                </div>
+            </div>
+
+            <!-- 2. DASHBOARD -->
+            <div id="dashboard" class="guide-section">
+                <h2>🏠 2. The Dashboard</h2>
+                <p>The Dashboard is your home screen. It shows:</p>
+                <ul>
+                    <li><strong>Player Hub</strong> — Your HP bar, shields, and hearts at the top</li>
+                    <li><strong>Buffs Bar</strong> — Active critical hit and evasion percentages</li>
+                    <li><strong>Boss Arena</strong> — The daily boss with its HP bar and level</li>
+                    <li><strong>Progress Bar</strong> — A horizontal bar showing today's completion ratio</li>
+                    <li><strong>Timed Tasks</strong> — Your scheduled habits for today, sorted by time</li>
+                    <li><strong>General Goals</strong> — Everyday goals (not time-bound) listed separately</li>
+                </ul>
+                <p>Use the <strong>+ New Habit</strong> button to add a one-off or recurring task. If you set a repeat (Daily/Weekly), a matching rule is auto-created in the Routine Engine.</p>
+            </div>
+
+            <!-- 3. HABIT TYPES -->
+            <div id="habits-types" class="guide-section">
+                <h2>⏰ 3. Timed Habits vs General Goals</h2>
+
+                <h3>Timed Habits</h3>
+                <p>These are scheduled tasks with a specific time (e.g., "Wake Up" at 4:00 AM). They become actionable once their scheduled time arrives. Before that, they show as <span class="badge-inline" style="background:rgba(245,158,11,0.2); color:var(--warning); border:1px solid var(--warning);">PENDING</span>.</p>
+
+                <h3>General Goals</h3>
+                <p>These are everyday habits without a fixed time (e.g., "Didn't watch porn", "Ate healthy"). They are always actionable from the moment the day starts. General Goals appear in a separate section below your timed tasks.</p>
+
+                <div class="tip-box">
+                    💡 <strong>Key difference:</strong> Timed habits deal direct <strong>combat damage</strong> to the boss when completed. General Goals instead grant <strong>next-day buffs</strong> (critical hit & evasion chances).
+                </div>
+            </div>
+
+            <!-- 4. TASK STATUSES -->
+            <div id="task-statuses" class="guide-section">
+                <h2>📊 4. Task Statuses</h2>
+                <table class="stat-table">
+                    <thead>
+                        <tr>
+                            <th>Status</th>
+                            <th>Meaning</th>
+                            <th>Game Effect</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="badge-inline" style="background:rgba(245,158,11,0.2); color:#f59e0b; border:1px solid #f59e0b;">PENDING</span></td>
+                            <td>Task hasn't reached its start time yet</td>
+                            <td>No effect until actioned or expired</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge-inline" style="background:rgba(16,185,129,0.2); color:#10b981; border:1px solid #10b981;">COMPLETED</span></td>
+                            <td>You did it! ✅</td>
+                            <td>Deals combat damage to boss + category bonus</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge-inline" style="background:rgba(239,68,68,0.2); color:#ef4444; border:1px solid #ef4444;">FAILED</span></td>
+                            <td>You actively failed this habit ❌</td>
+                            <td>Immediately takes 10 HP from you (shields block first)</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge-inline" style="background:rgba(255,255,255,0.1); color:#8E9BAE; border:1px solid #8E9BAE;">NEVER HAPPENED</span></td>
+                            <td>The task never occurred (e.g., class cancelled)</td>
+                            <td>No penalty — task is removed from combat calculations</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="warning-box">
+                    ⚠️ If you leave a task as <strong>PENDING</strong> past midnight (4 AM logical day), it auto-fails with the note "Failed to Update the Log" and you still take damage during reckoning.
+                </div>
+            </div>
+
+            <!-- 5. ROUTINE ENGINE -->
+            <div id="routine-engine" class="guide-section">
+                <h2>⚙️ 5. The Routine Engine</h2>
+                <p>The Routine Engine is where you manage <strong>recurring habit templates</strong> (called "Rules"). Instead of manually creating the same habit every day, define a rule once and it auto-generates tasks each day.</p>
+
+                <h3>How Rules Work</h3>
+                <div class="flow-step">
+                    <div class="flow-number">1</div>
+                    <div class="flow-text"><strong>Create a Rule</strong> — Give it a name, time, and select which days of the week it applies.</div>
+                </div>
+                <div class="flow-step">
+                    <div class="flow-number">2</div>
+                    <div class="flow-text"><strong>Auto-Generation</strong> — Each morning, when you open the Dashboard, the server checks which rules apply today and creates tasks for them.</div>
+                </div>
+                <div class="flow-step">
+                    <div class="flow-number">3</div>
+                    <div class="flow-text"><strong>Live Updates</strong> — If you edit a rule's name, all existing tasks from that rule are updated to match.</div>
+                </div>
+
+                <div class="tip-box">
+                    💡 Deleting a rule stops future task generation but doesn't delete past tasks already created by it.
+                </div>
+            </div>
+
+            <!-- 6. RPG SYSTEM -->
+            <div id="rpg-system" class="guide-section">
+                <h2>⚔️ 6. The RPG Combat System</h2>
+                <p>Every day is a battle. Your scheduled habits are your attacks. The boss fights back with the weight of your failures.</p>
+
+                <h3>Your Stats</h3>
+                <table class="stat-table">
+                    <thead>
+                        <tr><th>Stat</th><th>Default</th><th>Purpose</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td style="color:#ef4444; font-weight:600;">HP</td><td>100 / 100</td><td>Your health. Drops on fails and boss retaliation. Hits 0 = death.</td></tr>
+                        <tr><td style="color:#3b82f6; font-weight:600;">Shields</td><td>0 (max 3)</td><td>Each shield absorbs one incoming hit before HP takes damage.</td></tr>
+                        <tr><td style="color:#ef4444; font-weight:600;">Hearts ❤️</td><td>3</td><td>Extra lives. Used to resurrect after dying.</td></tr>
+                        <tr><td style="color:#fbbf24; font-weight:600;">Crit Chance ⚡</td><td>0%</td><td>Chance to deal double damage on a completed task.</td></tr>
+                        <tr><td style="color:#22d3ee; font-weight:600;">Evasion 💨</td><td>0%</td><td>Chance to dodge damage from failed tasks.</td></tr>
+                        <tr><td style="color:var(--text-muted); font-weight:600;">Damage Multiplier</td><td>1.0×</td><td>Multiplies all damage dealt. Drops to 0.5× after resurrection.</td></tr>
+                        <tr><td style="color:var(--text-muted); font-weight:600;">Streak</td><td>0</td><td>Consecutive days where the boss was killed. 3 streaks = bonus heart.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- 7. CATEGORIES -->
+            <div id="categories" class="guide-section">
+                <h2>🏷️ 7. Habit Categories</h2>
+                <p>Every timed habit belongs to one of three RPG categories, each with unique combat effects:</p>
+
+                <div style="display: flex; flex-wrap: wrap; gap: 1rem; margin: 1.5rem 0;">
+                    <div style="flex: 1; min-width: 200px; background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.3); border-radius: 12px; padding: 1.2rem;">
+                        <h3 style="color: #ef4444; margin: 0 0 0.5rem 0;">🗡️ STR — Healer</h3>
+                        <p style="margin: 0;">Deals <strong style="color:#fff;">5 base damage</strong> to boss.<br>Heals you for <strong style="color:#10b981;">+2 HP</strong> on completion.</p>
+                    </div>
+                    <div style="flex: 1; min-width: 200px; background: rgba(168,85,247,0.1); border: 1px solid rgba(168,85,247,0.3); border-radius: 12px; padding: 1.2rem;">
+                        <h3 style="color: #a855f7; margin: 0 0 0.5rem 0;">🧠 INT — Heavy Hitter</h3>
+                        <p style="margin: 0;">Deals <strong style="color:#fff;">7 base damage</strong> to boss.<br>No special effect (pure firepower).</p>
+                    </div>
+                    <div style="flex: 1; min-width: 200px; background: rgba(59,130,246,0.1); border: 1px solid rgba(59,130,246,0.3); border-radius: 12px; padding: 1.2rem;">
+                        <h3 style="color: #3b82f6; margin: 0 0 0.5rem 0;">🛡️ WIS — Defender</h3>
+                        <p style="margin: 0;">Deals <strong style="color:#fff;">5 base damage</strong> to boss.<br>Charges your shield by <strong style="color:#3b82f6;">+34%</strong>. Three WIS tasks = 1 shield.</p>
+                    </div>
+                </div>
+
+                <div class="tip-box">
+                    💡 Category is shown as a colored left border on each task card: <span style="color:#ef4444;">red = STR</span>, <span style="color:#a855f7;">purple = INT</span>, <span style="color:#3b82f6;">blue = WIS</span>.
+                </div>
+            </div>
+
+            <!-- 8. BOSS -->
+            <div id="boss" class="guide-section">
+                <h2>👾 8. The Boss — "The Entropy Husk"</h2>
+                <p>A new boss spawns every day. Its strength scales with your ambition.</p>
+
+                <h3>Boss HP Calculation</h3>
+                <p><strong>Boss Max HP = (number of timed tasks today) × 5</strong></p>
+                <p>Only non-general, non-"Never Happened" tasks count. The more habits you have scheduled, the tougher the boss.</p>
+
+                <h3>Dynamic Scaling</h3>
+                <ul>
+                    <li>Adding tasks mid-day <strong>increases</strong> boss HP</li>
+                    <li>Deleting tasks or marking them "Never Happened" <strong>decreases</strong> boss HP</li>
+                    <li>Boss level increments by 1 every day (cosmetic)</li>
+                </ul>
+
+                <h3>Defeating the Boss</h3>
+                <p>When boss HP reaches 0, the boss is defeated! If you kill the boss for <strong>3 consecutive days</strong>, you earn a bonus ❤️ heart (max 3).</p>
+            </div>
+
+            <!-- 9. DAMAGE & HEALING -->
+            <div id="damage-healing" class="guide-section">
+                <h2>💥 9. Damage, Healing & Shields</h2>
+
+                <h3>Dealing Damage (Completing Habits)</h3>
+                <p>When you complete a timed habit:</p>
+                <ol>
+                    <li>Base damage is calculated from the category (STR/WIS = 5, INT = 7)</li>
+                    <li>Multiplied by your <strong>damage multiplier</strong> (normally 1.0×, 0.5× if scarred)</li>
+                    <li>A <strong>critical hit roll</strong> is made — if it succeeds, damage is doubled and you see a golden flash ⚡</li>
+                    <li>The final damage is subtracted from the boss's HP</li>
+                    <li>STR tasks also heal you +2 HP, WIS tasks charge your shield</li>
+                </ol>
+
+                <h3>Taking Damage (Failing Habits)</h3>
+                <p>When you explicitly fail a timed habit:</p>
+                <ol>
+                    <li>An <strong>evasion roll</strong> is made — if it succeeds, you dodge the hit entirely 💨</li>
+                    <li>If not dodged, your <strong>shields absorb</strong> the hit first (1 shield = 1 blocked hit)</li>
+                    <li>If no shields remain, you lose <strong>10 HP</strong></li>
+                </ol>
+
+                <h3>Deleting Completed Tasks</h3>
+                <p>If you delete a task that was already marked completed, all combat effects are <strong>reversed</strong> — boss HP is restored, healing is undone, shield charge is removed.</p>
+            </div>
+
+            <!-- 10. GENERAL GOALS BUFFS -->
+            <div id="general-goals-buffs" class="guide-section">
+                <h2>✨ 10. General Goals → Next-Day Buffs</h2>
+                <p>General Goals don't deal direct combat damage. Instead, each completed General Goal grants <strong>next-day buffs</strong>:</p>
+
+                <table class="stat-table">
+                    <thead>
+                        <tr><th>Completed Goals</th><th>Tomorrow's Crit Chance ⚡</th><th>Tomorrow's Evasion 💨</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>1</td><td>5%</td><td>5%</td></tr>
+                        <tr><td>2</td><td>10%</td><td>10%</td></tr>
+                        <tr><td>3</td><td>15%</td><td>15%</td></tr>
+                        <tr><td>5</td><td>25%</td><td>25%</td></tr>
+                        <tr><td>10+</td><td>50%</td><td>50%</td></tr>
+                        <tr><td>20+</td><td>100% (capped)</td><td>100% (capped)</td></tr>
+                    </tbody>
+                </table>
+
+                <div class="tip-box">
+                    💡 The "Tomorrow" preview appears in the Buffs Bar below the Player Hub. Buffs transfer to "Active" when the next day begins.
+                </div>
+            </div>
+
+            <!-- 11. DAY RECKONING -->
+            <div id="day-reckoning" class="guide-section">
+                <h2>🌅 11. Day-Change Reckoning</h2>
+                <p>When a new day begins, a <strong>"Reckoning"</strong> runs automatically:</p>
+
+                <div class="flow-step">
+                    <div class="flow-number">1</div>
+                    <div class="flow-text"><strong>Fail Cleanup</strong> — Any pending tasks from yesterday are auto-failed.</div>
+                </div>
+                <div class="flow-step">
+                    <div class="flow-number">2</div>
+                    <div class="flow-text"><strong>Fail Damage</strong> — Each failed/pending habit from yesterday deals 10 HP damage (shields and evasion apply).</div>
+                </div>
+                <div class="flow-step">
+                    <div class="flow-number">3</div>
+                    <div class="flow-text"><strong>Boss Retaliation</strong> — If the boss was still alive (HP > 0), it deals damage equal to its remaining HP to you.</div>
+                </div>
+                <div class="flow-step">
+                    <div class="flow-number">4</div>
+                    <div class="flow-text"><strong>Kill Streak</strong> — If yesterday's boss was killed (HP = 0), your streak increments. At 3 streaks, you earn a bonus ❤️.</div>
+                </div>
+                <div class="flow-step">
+                    <div class="flow-number">5</div>
+                    <div class="flow-text"><strong>Buff Transfer</strong> — "Tomorrow's" buffs become today's active buffs. New tomorrow buffs are calculated from yesterday's General Goals.</div>
+                </div>
+                <div class="flow-step">
+                    <div class="flow-number">6</div>
+                    <div class="flow-text"><strong>Reset</strong> — Boss levels up, damage multiplier resets to 1.0×, new boss spawns.</div>
+                </div>
+            </div>
+
+            <!-- 12. DEATH & RESURRECTION -->
+            <div id="death-resurrection" class="guide-section">
+                <h2>💀 12. Death & Resurrection</h2>
+
+                <h3>When You Die (HP reaches 0)</h3>
+                <p>A red overlay covers the screen: <strong>"YOU FELL"</strong></p>
+                <ul>
+                    <li>If you have ❤️ hearts remaining, you can click <strong>"Use Heart & Resurrect"</strong></li>
+                    <li>If you have <strong>0 hearts</strong>, it's <strong>GAME OVER</strong> — no recovery</li>
+                </ul>
+
+                <h3>Resurrection Effects</h3>
+                <ul>
+                    <li>HP restored to full (100/100)</li>
+                    <li>One heart consumed</li>
+                    <li>Streak resets to 0</li>
+                    <li>Damage multiplier drops to <strong>0.5×</strong> (you are "Scarred" — screen turns desaturated)</li>
+                </ul>
+
+                <h3>The Scarred State</h3>
+                <p>After resurrection, your damage multiplier is halved (0.5×), meaning all attacks deal half damage until the next day's reckoning resets it back to 1.0×. The screen has a red-tinted, desaturated filter to remind you.</p>
+            </div>
+
+            <!-- 13. HISTORY -->
+            <div id="history" class="guide-section">
+                <h2>📈 13. History & Charts</h2>
+                <p>The History page shows your long-term progress:</p>
+                <ul>
+                    <li><strong>Stats Grid</strong> — Total tasks, completed, and failed counts</li>
+                    <li><strong>Line Chart</strong> — Completed vs Failed vs Never Happened over time (powered by Chart.js)</li>
+                    <li><strong>General Goals Matrix</strong> — A date × goal table showing ✓ / ✗ / ➖ for each day</li>
+                </ul>
+                <p>Use the filter dropdown to view Today, Last 3 Days, Last 7 Days, Last 30 Days, Full Year, or All Time.</p>
+            </div>
+
+            <!-- 14. LOGS -->
+            <div id="logs" class="guide-section">
+                <h2>📝 14. Daily Logs</h2>
+                <p>The Logs page lets you review <strong>any specific day</strong> in detail. Select a date using the date picker to see:</p>
+                <ul>
+                    <li>All tasks from that day (timed + general)</li>
+                    <li>Their final statuses</li>
+                    <li>Failure notes/reasons (shown in a highlighted callout)</li>
+                    <li>You can still complete, fail, or delete tasks from past days here</li>
+                </ul>
+            </div>
+
+            <!-- 15. LOGICAL DAY -->
+            <div id="logical-day" class="guide-section">
+                <h2>🕓 15. The Logical Day (4 AM Rule)</h2>
+                <p>HabitTracker uses a <strong>"logical day"</strong> that starts at <strong>4:00 AM</strong>, not midnight. This means:</p>
+                <ul>
+                    <li>Tasks between midnight and 3:59 AM still belong to the <strong>previous</strong> day</li>
+                    <li>The day-change reckoning triggers at 4:00 AM, not midnight</li>
+                    <li>A "Went to Bed" task at 10:15 PM and a "Wake Up" task at 4:00 AM are on the same logical day</li>
+                </ul>
+                <div class="tip-box">
+                    💡 This design prevents late-night habits from accidentally falling into the next day. Your schedule wraps naturally around your sleep cycle.
+                </div>
+            </div>
+
+            <!-- 16. PRO TIPS -->
+            <div id="tips" class="guide-section">
+                <h2>🚀 16. Pro Tips</h2>
+                <ul>
+                    <li><strong>Balance your categories</strong> — Mix STR (healing), INT (damage), and WIS (shields) to survive tough days</li>
+                    <li><strong>Complete General Goals</strong> — Even a few give meaningful crit/evasion buffs for tomorrow</li>
+                    <li><strong>Kill the boss daily</strong> — 3-day kill streaks earn bonus hearts, your main safety net</li>
+                    <li><strong>Use "Never Happened"</strong> — Don't let cancelled events count as failures. Mark them honestly.</li>
+                    <li><strong>Don't leave tasks pending</strong> — Pending tasks auto-fail at the day change, and you'll take damage for them</li>
+                    <li><strong>Watch your shields</strong> — WIS tasks build shields that absorb failed-task hits. 3 WIS completions = 1 full shield</li>
+                    <li><strong>Guard your hearts</strong> — Hearts are rare (3-day streaks only). Don't waste resurrections on careless days</li>
+                    <li><strong>Check the Buffs Bar</strong> — Tomorrow's crit/evasion preview tells you how strong your General Goal performance is</li>
+                </ul>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>

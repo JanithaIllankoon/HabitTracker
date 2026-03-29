@@ -1,0 +1,16 @@
+# Build artifacts
+*.exe
+*.o
+*.obj
+
+# Data files (user-specific)
+db.json
+game_state.json
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+Thumbs.db
+.DS_Store

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Habit Tracker Logs</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="glass-nav">
+        <h2>HabitTracker <span style="font-size: 0.4em; opacity: 0.8; color: var(--text-muted); font-weight: 400;">by Janitha Illankoon</span></h2>
+        <div class="nav-links">
+            <a href="index.html">Dashboard</a>
+            <a href="routine.html">Routine Engine</a>
+            <a href="history.html">History</a>
+            <a href="logs.html" class="active">Logs</a>
+            <a href="guide.html">Guide</a>
+        </div>
+    </div>
+
+    <main class="container">
+        <header class="header">
+            <div>
+                <h1>Daily Execution Logs</h1>
+                <p>Review the exact notes and reasons for your task outcomes.</p>
+            </div>
+            <input type="date" id="log-date-filter" onchange="updateLogs()" style="max-width: 200px;">
+        </header>
+
+        <section class="tasks-container">
+            <div id="logs-list" class="tasks-list">
+                <!-- Logs injected via JS -->
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if(typeof initLogs === 'function') setTimeout(initLogs, 200);
+        });
+    </script>
+</body>
+</html>

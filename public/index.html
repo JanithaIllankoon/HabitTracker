@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Habit Tracker Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="glass-nav">
+        <h2>HabitTracker <span style="font-size: 0.4em; opacity: 0.8; color: var(--text-muted); font-weight: 400;">by Janitha Illankoon</span></h2>
+        <div class="nav-links">
+            <a href="index.html" class="active">Dashboard</a>
+            <a href="routine.html">Routine Engine</a>
+            <a href="history.html">History</a>
+            <a href="logs.html">Logs</a>
+            <a href="guide.html">Guide</a>
+        </div>
+    </div>
+
+    <main class="container" style="max-width: 95%;">
+        <header class="header">
+            <div>
+                <h1>Your Daily Habits</h1>
+                <p>Stay on track, build consistency.</p>
+            </div>
+            <button class="btn-primary" onclick="openModal()">+ New Habit</button>
+        </header>
+
+        <!-- TOP BAR: Player Hub -->
+        <div id="player-hub" class="glass-panel" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding: 15px; max-width: 100%;">
+            <div style="flex: 1;">
+                <h3 style="margin: 0; color: #fff;">Player HP <span id="player-hp-text" style="font-size:0.8em; color:var(--text-muted)">100/100</span></h3>
+                <div style="background: rgba(255,255,255,0.1); height: 10px; border-radius: 5px; margin-top: 5px; overflow: hidden; width: 80%;">
+                    <div id="player-health-bar" style="background: #ef4444; width: 100%; height: 100%; transition: width 0.3s ease;"></div>
+                </div>
+            </div>
+            <div style="text-align: right; display:flex; gap:20px; align-items:center;">
+                <div style="display:flex; flex-direction:column; align-items:center;">
+                    <span style="font-size:0.8em; color:var(--text-muted); margin-bottom:4px">SHIELDS</span>
+                    <div id="player-shields" style="display: flex; gap: 8px;">
+                        <!-- JS injected -->
+                    </div>
+                </div>
+                <div style="display:flex; flex-direction:column; align-items:center;">
+                    <span style="font-size:0.8em; color:var(--text-muted); margin-bottom:4px">HEARTS</span>
+                    <div id="player-hearts" style="display: flex; gap: 5px; font-size: 1.5rem; text-shadow: 0 0 10px rgba(239,68,68,0.5);">
+                        <!-- JS injected -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Buffs Bar -->
+        <div id="player-buffs" style="display: flex; gap: 10px; margin-bottom: 15px; min-height: 22px; flex-wrap: wrap;"></div>
+
+        <!-- CENTER STAGE: Boss Arena -->
+        <div id="boss-arena" class="glass-panel" style="text-align: center; margin-bottom: 30px; position: relative; overflow: hidden; max-width: 100%;">
+             <h2 style="color: #fff; margin-bottom: 5px; text-shadow: 0 0 10px rgba(255,255,255,0.2);">The Entropy Husk</h2>
+             <span id="boss-level" style="color: var(--text-muted); font-size: 0.9em;">Level: 1</span>
+             
+             <div id="boss-avatar" style="width: 80px; height: 80px; background: linear-gradient(135deg, #1f2937, #0f172a); border: 2px solid #334155; margin: 20px auto; transform: rotate(45deg); box-shadow: 0 0 30px rgba(16, 185, 129, 0.4); transition: transform 0.1s ease, filter 0.5s ease;"></div>
+             
+             <div style="max-width: 100%; margin: 0 auto;">
+                 <div style="background: rgba(255,255,255,0.1); height: 16px; border-radius: 8px; overflow: hidden; border: 1px solid rgba(255,255,255,0.05);">
+                     <div id="boss-health-bar" style="background: linear-gradient(90deg, #10b981, #34d399); width: 100%; height: 100%; transition: width 0.3s ease;"></div>
+                 </div>
+                 <div id="boss-hp-text" style="font-size: 0.8rem; color: #aaa; margin-top: 5px; font-weight:600;">100 / 100 HP</div>
+             </div>
+        </div>
+
+        <section class="tasks-container">
+            <div class="date-header">
+                <h3 id="current-date-display">Today</h3>
+            </div>
+            <div id="daily-progress-container" style="margin-bottom: 2rem;"></div>
+            <div id="tasks-list" class="tasks-list">
+                <!-- Tasks injected via JS -->
+            </div>
+        </section>
+
+        <!-- New section for General Goals -->
+        <section class="tasks-container" style="margin-top: 2rem;">
+            <div class="date-header">
+                <h3>General Goals</h3>
+            </div>
+            <div id="general-tasks-list" class="tasks-list">
+                <!-- General Tasks injected via JS -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal for adding task -->
+    <div id="add-modal" class="modal">
+        <div class="modal-content glass-panel">
+            <h3>Create New Habit</h3>
+            <div class="form-group">
+                <label>Habit Name</label>
+                <input type="text" id="task-name" placeholder="e.g. Wake Up at 4AM">
+            </div>
+            <div class="form-group flex-group">
+                <div style="flex:1">
+                    <label>Date</label>
+                    <input type="date" id="task-date">
+                </div>
+                <div style="flex:1">
+                    <label>Time</label>
+                    <input type="time" id="task-time">
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Repeat (e.g., Every Monday)</label>
+                <select id="task-repeat">
+                    <option value="none">Does not repeat</option>
+                    <option value="daily">Every Day</option>
+                    <option value="weekly">Every Week (Same Day)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Category (Combat Effect)</label>
+                <select id="task-category">
+                    <option value="STR">STR (Healer) - 5 DMG, Heals 2 HP</option>
+                    <option value="INT">INT (Heavy Hitter) - 7 DMG</option>
+                    <option value="WIS">WIS (Defender) - 5 DMG, Charges Shield</option>
+                </select>
+            </div>
+            <div class="form-group" style="margin-top:10px; padding: 10px; background: rgba(255,255,255,0.05); border-radius: 8px;">
+                <label style="margin: 0; display: flex; align-items: center; gap: 10px; color: #fff; cursor: pointer;">
+                    <input type="checkbox" id="task-is-general" style="width: 18px; height: 18px;"> Make this a General Goal
+                </label>
+            </div>
+            <div class="modal-actions">
+                <button class="btn-text" onclick="closeModal()">Cancel</button>
+                <button class="btn-primary" onclick="saveTask()">Save Habit</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js?v=2"></script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Habit Tracker Routine</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="glass-nav">
+        <h2>HabitTracker <span style="font-size: 0.4em; opacity: 0.8; color: var(--text-muted); font-weight: 400;">by Janitha Illankoon</span></h2>
+        <div class="nav-links">
+            <a href="index.html">Dashboard</a>
+            <a href="routine.html" class="active">Routine Engine</a>
+            <a href="history.html">History</a>
+            <a href="logs.html">Logs</a>
+            <a href="guide.html">Guide</a>
+        </div>
+    </div>
+
+    <main class="container">
+        <header class="header">
+            <div>
+                <h1>Routine Editor</h1>
+                <p>Manage your custom recurring baseline rules.</p>
+            </div>
+            <button class="btn-primary" onclick="openRuleModal()">+ New Rule</button>
+        </header>
+
+        <section class="tasks-container">
+            <div id="rules-list" class="tasks-list">
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal for adding Rule -->
+    <div id="rule-modal" class="modal">
+        <div class="modal-content glass-panel" style="max-height: 80vh; overflow-y: auto;">
+            <h3 id="rule-modal-title">Create Template Rule</h3>
+            <div class="form-group">
+                <label>Habit Name</label>
+                <input type="text" id="rule-name" placeholder="e.g. Wake Up at 4AM">
+            </div>
+            <div class="form-group">
+                <label>Time (HH:MM)</label>
+                <input type="time" id="rule-time">
+            </div>
+            <div class="form-group">
+                <label>Recurs on these days</label>
+                <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:5px; color:#fff;">
+                    <label><input type="checkbox" class="day-check" value="1"> Mon</label>
+                    <label><input type="checkbox" class="day-check" value="2"> Tue</label>
+                    <label><input type="checkbox" class="day-check" value="3"> Wed</label>
+                    <label><input type="checkbox" class="day-check" value="4"> Thu</label>
+                    <label><input type="checkbox" class="day-check" value="5"> Fri</label>
+                    <label><input type="checkbox" class="day-check" value="6"> Sat</label>
+                    <label><input type="checkbox" class="day-check" value="0"> Sun</label>
+                </div>
+            </div>
+            <div class="form-group" style="margin-top:10px; padding: 10px; background: rgba(255,255,255,0.05); border-radius: 8px;">
+                <label style="margin: 0; display: flex; align-items: center; gap: 10px; color: #fff; cursor: pointer;">
+                    <input type="checkbox" id="rule-is-general" style="width: 18px; height: 18px;"> Set as General Goal
+                </label>
+            </div>
+            
+            <input type="hidden" id="edit-rule-id">
+            <div class="modal-actions">
+                <button class="btn-text" onclick="closeRuleModal()">Cancel</button>
+                <button class="btn-primary" onclick="saveRule()">Save Rule</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js?v=2"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if(typeof initRules === 'function') setTimeout(initRules, 200);
+        });
+    </script>
+</body>
+</html>

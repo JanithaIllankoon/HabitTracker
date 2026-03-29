@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Habit Tracker History</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="glass-nav">
+        <h2>HabitTracker <span style="font-size: 0.4em; opacity: 0.8; color: var(--text-muted); font-weight: 400;">by Janitha Illankoon</span></h2>
+        <div class="nav-links">
+            <a href="index.html">Dashboard</a>
+            <a href="routine.html">Routine Engine</a>
+            <a href="history.html" class="active">History</a>
+            <a href="logs.html">Logs</a>
+            <a href="guide.html">Guide</a>
+        </div>
+    </div>
+
+    <main class="container" style="max-width: 95%;">
+        <header class="header">
+            <div>
+                <h1>Your History & Progress</h1>
+                <p>Track your consistency over time.</p>
+            </div>
+            <select id="time-filter" onchange="updateChart()">
+                <option value="all">All Time</option>
+                <option value="day">Today</option>
+                <option value="3days">Last 3 Days</option>
+                <option value="week">Last 7 Days</option>
+                <option value="month">Last 30 Days</option>
+                <option value="year">Full Year</option>
+            </select>
+        </header>
+
+        <section class="stats-grid">
+            <div class="glass-stat">
+                <h3>Total Habits</h3>
+                <p id="stat-total">0</p>
+            </div>
+            <div class="glass-stat">
+                <h3>Completed</h3>
+                <p id="stat-completed" class="text-success">0</p>
+            </div>
+            <div class="glass-stat">
+                <h3>Failed</h3>
+                <p id="stat-failed" class="text-danger">0</p>
+            </div>
+        </section>
+
+        <section class="glass-panel chart-container" style="margin-bottom: 2rem; max-width: 100%;">
+            <canvas id="progressChart"></canvas>
+        </section>
+        
+        <section class="glass-panel" style="margin-top: 2rem; overflow-x: auto; max-width: 100%;">
+            <h2>General Goals History</h2>
+            <div id="general-goals-matrix"></div>
+        </section>
+        
+    </main>
+
+    <script src="app.js"></script>
+    <script>
+        // Init chart after load
+        document.addEventListener('DOMContentLoaded', () => {
+            if(typeof initChart === 'function') setTimeout(initChart, 500);
+        });
+    </script>
+</body>
+</html>
